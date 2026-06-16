@@ -1,0 +1,14 @@
+# Ignore environment configurations with keys
+.env
+
+# Ignore SQLite databases
+data/ticketing.db
+data/uploads/
+
+# Ignore local run logs
+logs/run.jsonl
+
+# Ignore Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

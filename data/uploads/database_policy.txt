@@ -1,0 +1,17 @@
+# Database Performance & Incident Response Policy
+Document Code: SOP-DB-077
+Version: 1.0
+Status: Active
+
+## 1. Overview
+This runbook covers performance degradation incidents in primary relational databases (specifically PostgreSQL and MySQL production instances).
+
+## 2. PostgreSQL CPU Spike Protocol (CPU > 90%)
+- **Symptoms**: CPU spikes above 90% on pg-db-01 or related primary databases, resulting in application connection timeouts.
+- **Troubleshooting Steps**:
+  1. Identify long-running transactions using `pg_stat_activity`.
+  2. Locate slow queries specifically scanning the `transactions` table.
+  3. Execute `EXPLAIN ANALYZE` to check for missing indices on high-read query filters.
+  4. Kill blocking query sessions using `SELECT pg_cancel_backend(pid)` if lock contention exceeds 2 minutes.
+- **Incident Escalation**: Michael Scott is the Database Operations Lead responsible for production CPU spikes and slow transaction queries.
+- **SLA Timeline**: High priority database CPU incidents must be diagnosed and resolved within 2 hours.

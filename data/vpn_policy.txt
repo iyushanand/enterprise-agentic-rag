@@ -1,0 +1,24 @@
+# VPN and Network Connection Standard Operating Procedure (SOP)
+Document Code: SOP-NET-082
+Version: 2.1
+Status: Approved
+
+## 1. Overview
+This policy governs the access, maintenance, and support protocols for the corporate Virtual Private Network (VPN). Remote work is only permitted over authorized VPN channels.
+
+## 2. Authentication Requirements
+All remote devices must use Multi-Factor Authentication (MFA) to establish a VPN connection. Unmanaged devices are barred from establishing connections.
+
+## 3. Supported VPN Clients
+- Windows OS: Cisco AnyConnect Secure Mobility Client v4.10 or higher.
+- Mac OS: Cisco AnyConnect Secure Mobility Client v4.10.05 or higher.
+
+## 4. Mac OS Disconnection Issues (Troubleshooting Guideline)
+- **Known Issue**: Mac OS clients using Cisco AnyConnect may experience automatic disconnections exactly every 15 minutes.
+- **Cause**: This is typically caused by a mismatch in the KeepAlive timer on the local client and the Azure Virtual Network Gateway default parameters.
+- **Remediation**:
+  1. The user must update their local Cisco client configuration file (`profile.xml`) under `/opt/cisco/anyconnect/profile/`.
+  2. Set `DPDInterval` to `30` seconds and `KeepAlive` to `true`.
+  3. Re-authenticate client certificate.
+- **Support Owner**: Sarah Connor is the networks team lead responsible for auditing VPN disconnect logs.
+- **Escalation SLA**: Medium priority tickets related to Mac OS VPN drops must be resolved within 48 hours.

@@ -1,0 +1,41 @@
+# Enterprise API & Security Operations Protocol
+Document Code: SOP-SEC-09
+Version: 3.0
+Status: Approved
+
+## SECTION 1: API Gateway Rate Limiting Protocol
+- **Issue**: API Client receives HTTP 429 (Too Many Requests).
+- **Remediation Steps**:
+  1. Audit the client's API key usage in the Gateway dashboard.
+  2. If the client is "AcmeCorp", check their contract. If they are on the Tier-2 plan, temporarily raise their threshold limit to 5,000 requests/minute.
+  3. Advise the client to implement client-side exponential backoff.
+- **Service Owner**: David Webb handles API Gateway configurations.
+- **SLA SLA**: Low priority rate limit tickets must be resolved within 24 hours.
+
+## SECTION 2: Log4j Vulnerability Remediation Runbook
+- **Issue**: Security scan flags critical vulnerability in log4j package.
+- **Remediation Steps**:
+  1. Identify all services running Java 8 or Java 11.
+  2. Locate the collector services (such as logs-collector-03).
+  3. Update the package dependency version to log4j-core-2.17.1 or higher in the pom.xml file.
+  4. Redeploy the microservice and run a vulnerability scan.
+- **Service Owner**: David Webb is the primary Security Architect.
+- **SLA SLA**: Critical vulnerability patching tickets carry a 4-hour SLA.
+
+## SECTION 3: Checkout Page Latency Guide
+- **Issue**: Web application Checkout page loading times exceed 5 seconds.
+- **Remediation Steps**:
+  1. Check browser telemetry logs for third-party scripts.
+  2. If latency is caused by the shipping API gateway, toggle the fallback cache setting to "true" in the global config.
+  3. Optimize image assets on the checkout static path.
+- **Service Owner**: Emily Blunt is the Web Frontend Lead.
+- **SLA SLA**: High priority page load latency tickets must be resolved within 12 hours.
+
+## SECTION 4: SSL Certificate Expiry and Rotation Guidelines
+- **Issue**: Expired SSL/TLS certificates on web domains.
+- **Remediation Steps**:
+  1. Trigger manual domain validation (DNS-01 challenge) on the Cloudflare DNS manager.
+  2. Run the Let's Encrypt renewal script: `certbot renew --dns-cloudflare`.
+  3. Restart the nginx service on Nginx servers.
+- **Service Owner**: David Webb is the security lead for SSL/TLS rotations.
+- **SLA SLA**: High priority SSL certificate renewals must be resolved within 4 hours.

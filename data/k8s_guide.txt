@@ -1,0 +1,19 @@
+# Kubernetes Microservices Deployment Troubleshooter
+Document Code: SOP-K8S-019
+Version: 1.0
+Status: Active
+
+## 1. Context
+This runbook addresses startup failures in core API deployments within our production Kubernetes cluster.
+
+## 2. Pod Status: CrashLoopBackOff
+When a pod goes into `CrashLoopBackOff`, it indicates that the container is starting, failing, and restarting repeatedly.
+- **Common Service**: `billing-service`
+- **Error Signatures**: `Connection refused to redis-service:6379` in container stdout logs.
+- **Root Cause**: The billing microservice relies on a Redis server cache. If the `redis-service` DNS entry or pod is offline, or if the environment variable `REDIS_HOST` is misconfigured in the billing deployment spec, the service crashes on startup.
+- **Resolution Plan**:
+  1. Verify if the Redis pod is running: `kubectl get pods -n production -l app=redis`
+  2. Confirm DNS resolution within the namespace: `kubectl exec -it <pod-id> -- nslookup redis-service`
+  3. Ensure the Helm deployment chart specifies `REDIS_HOST=redis-service` and `REDIS_PORT=6379`.
+- **System Owner**: David Webb handles the Core Platform and Billing Service orchestrations.
+- **Escalation SLA**: Production service outage tickets are flagged as High priority. SLA response time is 1 hour.

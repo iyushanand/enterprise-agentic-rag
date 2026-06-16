@@ -1,0 +1,20 @@
+# Single Sign-On (SSO) and Identity Management Policy
+Document Code: SOP-IAM-104
+Version: 1.4
+Status: Approved
+
+## 1. Scope
+This guidelines covers all applications integrated with our Microsoft Azure Active Directory (Azure AD) SSO system. 
+
+## 2. Authentication Errors & Codes
+Under high load or regional outages, authentication might fail with specific error codes.
+- **Error Code: 50021**: Indicates an authentication failure between Azure AD and the Active Directory synchronization service.
+- **Primary Cause**: Frequently observed in the EU-West (Ireland) region during synchronization token expiration.
+- **Resolution Procedure**:
+  1. The IAM team must trigger a manual delta sync of the Azure AD Connect tool.
+  2. If sync fails, renew the Azure AD synchronization token on the primary domain controller.
+  3. Notify EU-West regional managers of a 10-minute sync window.
+
+## 3. Operations & Support
+- **Support Owner**: John Doe is the IAM Security lead responsible for Active Directory authentication failure tickets.
+- **Escalation SLA**: Critical login failure issues carry a High priority rating and must be resolved within 4 hours.
